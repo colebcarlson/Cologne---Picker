@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cologne Picker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: #1c1c1c;
+      padding: 25px;
+      border-radius: 12px;
+      width: 320px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+    }
+
+    .output {
+      margin-top: 25px;
+      padding: 15px;
+      background: #000;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    .value {
+      float: right;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Cologne Picker</h1>
+
+    <label>
+      Weather
+      <span class="value" id="weatherVal">Warm</span>
+      <input type="range" min="0" max="2" value="1" id="weather">
+    </label>
+
+    <label>
+      Time of Day
+      <span class="value" id="timeVal">Afternoon</span>
+      <input type="range" min="0" max="2" value="1" id="time">
+    </label>
+
+    <label>
+      Occasion
+      <span class="value" id="occasionVal">Casual</span>
+      <input type="range" min="0" max="2" value="1" id="occasion">
+    </label>
+
+    <div class="output" id="result">
+      Recommended: —
+    </div>
+  </div>
+
+<script>
+  const weather = document.getElementById("weather");
+  const time = document.getElementById("time");
+  const occasion = document.getElementById("occasion");
+
+  const weatherVal = document.getElementById("weatherVal");
+  const timeVal = document.getElementById("timeVal");
+  const occasionVal = document.getElementById("occasionVal");
+  const result = document.getElementById("result");
+
+  const weatherMap = ["Cold", "Warm", "Hot"];
+  const timeMap = ["Day", "Afternoon", "Night"];
+  const occasionMap = ["Chill", "Casual", "Formal"];
+
+  function pickCologne() {
+    const w = weather.value;
+    const t = time.value;
+    const o = occasion.value;
+
+    weatherVal.textContent = weatherMap[w];
+    timeVal.textContent = timeMap[t];
+    occasionVal.textContent = occasionMap[o];
+
+    let cologne = "Montblanc Explorer";
+
+    // logic rules (edit these freely)
+    if (w == 2 && t == 0) cologne = "Dolce & Gabbana Light Blue";
+    if (w == 0 && t == 2) cologne = "Spicebomb Night Vision";
+    if (t == 2 && o == 2) cologne = "Jean Paul Gaultier Le Male Elixir";
+    if (o == 0) cologne = "Adidas Ice Dive";
+    if (w == 1 && o == 1) cologne = "Versace Eros";
+
+    result.textContent = `Recommended: ${cologne}`;
+  }
+
+  weather.oninput = pickCologne;
+  time.oninput = pickCologne;
+  occasion.oninput = pickCologne;
+
+  pickCologne();
+</script>
+
+</body>
+</html>
